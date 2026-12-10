@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="inkglow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkglow colour review</title>
+<meta name="description" content="Contrast, consistency and collisions across all nine Inkglow themes, computed live from the theme files.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/site.css">
+<script>try { const t = localStorage.getItem("inkglow-theme"); if (t && /quill|storm|frost|hearth|gilt/.test(t)) document.documentElement.dataset.mode = "light"; } catch {}</script>
+<style>
+.doc { max-width: 52rem; }
+.doc h2 { margin-top: 0; }
+.doc ol { padding-left: 1.3rem; }
+.doc li { margin-bottom: 1.1rem; }
+.doc li b { color: var(--fg); }
+.doc li p { margin: 0.3rem 0 0; color: var(--panel-fg); }
+.doc code { font-size: 0.88em; color: var(--num); }
+.scroll { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 12px; }
+table.matrix { border-collapse: collapse; font: 12px/1.2 var(--mono); width: 100%; }
+.matrix th { position: sticky; top: 0; background: var(--panel); padding: 0.6rem 0.5rem; text-align: left; font-weight: 600; white-space: nowrap; border-bottom: 1px solid var(--line-2); }
+.matrix th.role { left: 0; z-index: 1; }
+.matrix td { padding: 0; border-bottom: 1px solid rgb(127 127 127 / 0.15); }
+.matrix td.role { position: sticky; left: 0; background: var(--panel); padding: 0 0.8rem; color: var(--panel-fg); white-space: nowrap; }
+.cell { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.45rem 0.6rem; min-width: 6.5rem; }
+.cell b { font-size: 14px; }
+.cell small { opacity: 0.8; }
+.cell.warn small, .cell.bad small { font-weight: 700; }
+.cell.warn { box-shadow: inset 0 -3px 0 #e0a030; }
+.cell.bad { box-shadow: inset 0 -3px 0 #e04040, inset 0 3px 0 #e04040; }
+.cell.dup b { text-decoration: underline dotted; }
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.85rem; color: var(--panel-fg); margin: 0.8rem 0 0; }
+.legend span::before { content: ""; display: inline-block; width: 1.4rem; height: 3px; vertical-align: middle; margin-right: 0.4rem; }
+.legend .w::before { background: #e0a030; } .legend .b::before { background: #e04040; }
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: 1rem; }
+.board { border-radius: 12px; overflow: hidden; border: 1px solid rgb(127 127 127 / 0.3); font: 12.5px/1.6 var(--mono); }
+.board header { padding: 0.6rem 0.9rem; font: 600 0.85rem/1.2 var(--sans); display: flex; justify-content: space-between; }
+.board .body { padding: 0.5rem 0.9rem 0.8rem; }
+.board .pairs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.board .pair { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.45rem; border-radius: 5px; border: 1px solid rgb(127 127 127 / 0.3); }
+.board .pair i { width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+.board .ok { opacity: 0.7; }
+.board .code { min-height: 0; padding: 0; overflow: hidden; }
+.mock .l { display: flex; white-space: pre; }
+.mock .n { width: 2.4rem; text-align: right; padding-right: 0.9rem; }
+.metrics { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; margin-top: 0.6rem; font-size: 11.5px; }
+.metrics .off { color: #e04040; font-weight: 700; }
+</style>
+<script type="module" src="/site/review.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">← Inkglow</a>
+    <nav><a href="#findings">Findings</a><a href="#contrast">Contrast</a><a href="#collisions">Collisions</a><a href="#surfaces">Surfaces</a><a class="wide" href="#terminal">256</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-bottom:1rem">
+  <div class="wrap doc">
+    <p class="kicker">Colour review · December 2026</p>
+    <h1 class="wordmark" style="font-size:clamp(2.6rem,7vw,4.5rem)">Where the inks need help</h1>
+    <p class="lede">Every chart below is computed in the browser from the theme files themselves, so it redraws as the themes are fixed. The page wears whichever theme you last picked on the <a href="/">home page</a>.</p>
+  </div>
+</section>
+
+<section id="findings" style="padding-top:1rem">
+  <div class="wrap doc">
+    <h2>Findings</h2>
+    <ol>
+      <li><b>The light retro themes fall short on contrast.</b>
+        <p>Gilt has a dozen roles under 4.5:1, with strings and functions at 3.9, types and parameters at 3.55, and punctuation at 2.66. Frost's functions (<code>#38b764</code>) sit at 2.35:1. Hearth's strings, functions and comments are all under 4.2. These palettes were built for dark screens, so their mid-tones are too light for paper. The fix that keeps the palette's character is to darken the same hue in OKLCH until it clears 4.5:1, and to let <code>build.mjs --check</code> fail any core role under that, rather than swapping in a different palette entry.</p></li>
+      <li><b>A role doesn't keep its hue across the family.</b>
+        <p>Keywords are orange in six themes but crimson in Frost and Gilt and brown in Hearth. Types are cyan in Inkglow and Charm, blue in Blaze (the same ink as control keywords and parameters), and orange in Quill, where <code>type</code> and <code>keyword</code> are 2.5 OKLab units apart and read as one colour. Each night/day pair should at least map the same roles to the same palette hues: Charm↔Frost and Blaze↔Hearth currently don't. A short "hue contract" in the README (keyword warm, control blue, string green, function lime, type cyan, constant violet) would make switching themes feel like changing paper, not language.</p></li>
+      <li><b>Sixteen-colour palettes run out of inks, and the wrong roles share.</b>
+        <p>Strings and function names share an ink in Blaze, Dusk, Gilt and Hearth. That's the costliest collision, because a call with a string argument becomes one flat run of green. Blaze and Hearth also merge types, control keywords and parameters. When roles have to double up, pair roles that never sit next to each other (string with tag, number with keyword), and let bold or italic carry the rest: Inkglow already does this well with italic parameters and constants.</p></li>
+      <li><b>Editor surfaces are uneven.</b>
+        <p>The cursor line almost disappears in Frost (ΔE 2.3) and Quill/Storm (3.3), but shouts in Gilt (<code>#d79b7d</code>, ΔE 21) and Hearth. Selection is faint in Quill and Storm (ΔE 7.7), while Charm's blue and Blaze's magenta (ΔE 40+) are strong enough to swallow the tokens on top of them. Line numbers are nearly invisible in Dusk (1.86:1) and Frost (2.06:1). Gilt and Hearth also use their cursor-line colour for inactive tabs, which makes the tab strip the loudest thing on screen. In Frost, Gilt and Hearth the panel colour is the same as the background (and Inkglow's is only ΔE 1.9 away), so sidebars and floats don't separate from the editor. Suggested targets: cursor line ΔE 4–8, selection ΔE 15–25, line numbers 2.5–3.5:1, and a panel step of ΔE 3 or more.</p></li>
+      <li><b>256-colour fallbacks merge distinct roles.</b>
+        <p>In Quill, control keywords, operators, variables and properties all collapse to xterm 24. Hearth collapses strings, functions and escapes to 29, and keywords, numbers and attributes to 131. Even Inkglow loses keyword vs operator (209) and comment vs punctuation (103). <code>--report-256</code> already exists, so it could also fail on merges between core roles, and a theme could carry an optional <code>"ansi256"</code> map for hand-picked overrides.</p></li>
+      <li><b>"Terminal" is promised but not themed.</b>
+        <p>No theme defines an ANSI-16 palette. VS Code's integrated terminal falls back to its defaults (<code>terminal.ansi*</code> isn't set), Neovim's <code>:terminal</code> has no <code>terminal_color_0..15</code>, and there are no exports for Ghostty, kitty, WezTerm, iTerm2 or Windows Terminal. The roles already hold everything needed: red from <code>invalid</code>, green from <code>string</code>, yellow from <code>number</code>, blue from <code>keyword.control</code>, magenta from <code>constant</code>, cyan from <code>type</code>. That makes it one more generator in <code>build.mjs</code>, and it's the change that would most widen Inkglow's reach.</p></li>
+      <li><b>Small Neovim gaps.</b>
+        <p>The generated colorschemes never set <code>vim.o.background</code>, so plugins that key off it guess wrong on the light themes. <code>Search</code> uses the same colour as <code>Visual</code>, and <code>IncSearch</code> the same as <code>MatchParen</code>, so a search match inside a selection can't be seen. There are also no <code>Diff*</code> or GitSigns groups, even though the themes already define inserted, deleted and changed colours.</p></li>
+      <li><b>The lineup is lopsided.</b>
+        <p>There are four dark themes and five light ones. Quill and Storm share every editor-surface colour and differ only in their inks. A dark partner for Quill (sepia inks on near-black) would make every lineage a night/day pair, and the home page's family layout would come out even.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="contrast">
+  <div class="wrap">
+    <p class="kicker">Contrast and hue</p>
+    <div class="head"><h2>Every core role, in every theme</h2>
+      <p>Each cell is the role's ink on that theme's background, with its WCAG contrast ratio. Read across a row to see whether a role keeps its hue across the family. A dotted underline marks an ink another core role also uses.</p></div>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <p class="legend"><span class="w">under 4.5 : 1</span><span class="b">under 3 : 1</span></p>
+  </div>
+</section>
+
+<section id="collisions">
+  <div class="wrap">
+    <p class="kicker">Collisions</p>
+    <div class="head"><h2>Roles that share an ink</h2><p>Pairs of core roles less than 5 OKLab units apart, which read as the same colour. Pairs like string and tag are harmless. Pairs that sit side by side in real code, like string and function or type and parameter, are not.</p></div>
+    <div class="boards" id="collide"></div>
+  </div>
+</section>
+
+<section class="band" id="surfaces">
+  <div class="wrap">
+    <p class="kicker">Surfaces</p>
+    <div class="head"><h2>Cursor line, selection, gutter</h2><p>Line 2 is the cursor line, line 3 is selected, and line numbers use the theme's own gutter colours. Values outside the suggested range are marked.</p></div>
+    <div class="boards" id="surface"></div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="wrap">
+    <p class="kicker">256 colours</p>
+    <div class="head"><h2>What a 256-colour terminal collapses</h2><p>Core roles that land on the same xterm colour through <code>toAnsi256</code>, and roles that drift more than 8 units from their truecolor ink.</p></div>
+    <div class="boards" id="xterm"></div>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap"><span>Inkglow · colour review</span><nav><a href="/">Home</a><a href="https://github.com/creationix/inkglow">GitHub</a></nav></div></footer>
+<script>navigator.serviceWorker?.register("/_revision/sw.js", { scope: "/" }).catch(() => {})</script>
+</body>
+</html>

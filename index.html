@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="inkglow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkglow — nine color themes for VS Code, Neovim and your terminal</title>
+<meta name="description" content="Gel-pen neons on black, earthy inks on paper, and retro PICO-8, Sweetie-16 and NA16 palettes. Nine themes for VS Code, Neovim and terminal tools, each built from one small JSON file.">
+<meta property="og:title" content="Inkglow">
+<meta property="og:description" content="Nine color themes for VS Code, Neovim and your terminal, each built from one small JSON file.">
+<meta property="og:image" content="https://inkglow.revision.site/screenshots/inkglow.png">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/site.css">
+<script>
+  // Put the remembered theme's mode on before first paint, so light themes don't flash dark.
+  try { const t = localStorage.getItem("inkglow-theme"); if (t) { document.documentElement.dataset.theme = t;
+    if (/quill|storm|frost|hearth|gilt/.test(t)) document.documentElement.dataset.mode = "light"; } } catch {}
+</script>
+<script type="module" src="/site/page.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="40" fill="var(--panel)" stroke="var(--line-2)" stroke-width="6"/>
+        <path d="M92 48C68 48 56 64 56 84v28c0 14-14 16-14 16s14 2 14 16v28c0 20 12 36 36 36" fill="none" stroke="var(--kw)" stroke-width="18" stroke-linecap="round"/>
+        <path d="M164 48c24 0 36 16 36 36v28c0 14 14 16 14 16s-14 2-14 16v28c0 20-12 36-36 36" fill="none" stroke="var(--kc)" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="116" cy="104" r="11" fill="var(--fn)"/><circle cx="140" cy="128" r="11" fill="var(--const)"/><circle cx="116" cy="152" r="11" fill="var(--str)"/></svg>
+      Inkglow
+    </a>
+    <nav>
+      <a href="#themes">Themes</a>
+      <a class="wide" href="#details">Details</a>
+      <a class="wide" href="#sheet">Palette</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/creationix/inkglow">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="wordmark" aria-label="Inkglow"><span style="color:var(--kw)">I</span><span style="color:var(--op)">n</span><span style="color:var(--num)">k</span><span style="color:var(--fn)">g</span><span style="color:var(--str)">l</span><span style="color:var(--kc)">o</span><span style="color:var(--const)">w</span></h1>
+    <p class="lede"><b>Gel-pen neons on black. Earthy inks on paper.</b> Retro palettes from PICO-8, Sweetie-16 and NA16, tuned for code. Nine themes for VS Code, Neovim and your terminal, each written once as one small JSON file.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=creationix.inkglow">Install for VS Code</a>
+      <a class="btn" href="#install">Neovim &amp; npm</a>
+      <span class="copy"><code>npm i @creationix/inkglow</code><button type="button" data-copy="npm i @creationix/inkglow">Copy</button></span>
+    </div>
+
+    <div class="picker" id="picker"></div>
+
+    <div class="editor" id="editor">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="tabs" role="tablist" id="tabs"></div></div>
+      <div class="code glowing" id="code"></div>
+      <div class="status">
+        <span class="pill" id="st-theme">Inkglow</span><span id="st-lang">TypeScript</span>
+        <span class="end"><label><input type="checkbox" id="glow" checked> glow</label><span id="st-pos">Ln 9, Col 42</span><span>UTF-8</span><span>Spaces: 2</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="themes">
+  <div class="wrap">
+    <p class="kicker">The family</p>
+    <div class="head">
+      <h2>Nine themes, four lineages</h2>
+      <p>Each palette comes as a pair for night and day, and Inkglow's own gel-pen inks come in three. Click one to put the whole page in it.</p>
+    </div>
+    <div class="family" id="family"></div>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <p class="kicker">The details</p>
+    <div class="head">
+      <h2>Colour for what your code means</h2>
+      <p>Sixty-two token roles, mapped to TextMate scopes, semantic tokens, Vim groups and Treesitter captures, so every editor tells the same story.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="txt"><h3>Roles most themes forget</h3>
+          <p>Globals, output parameters, pointers, nominal and compile-time types each get an ink of their own, so side effects stand out before they bite.</p>
+          <div class="tags" id="tags-roles"></div></div>
+        <div class="code" data-sample="roles.ents.txt"></div>
+      </article>
+      <article class="feature">
+        <div class="txt"><h3>Bracket pairs, per palette</h3>
+          <p>Six bracket colours chosen from each theme's own inks, so deep nesting reads at a glance and still belongs to the theme.</p>
+          <div class="tags" id="tags-brackets"></div></div>
+        <div class="code" data-sample="brackets.ts.txt"></div>
+      </article>
+      <article class="feature">
+        <div class="txt"><h3>Prose and patches too</h3>
+          <p>Headings, links, quotes, inline code, insertions and deletions: Markdown and diffs are first-class, not an afterthought.</p>
+          <div class="tags" id="tags-diff"></div></div>
+        <div class="code" data-sample="fix.diff.txt"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sheet">
+  <div class="wrap">
+    <p class="kicker">The sheet</p>
+    <div class="head">
+      <h2>Every ink, on one page</h2>
+      <p>All of <b id="sheet-name">Inkglow</b>, straight from its JSON file. Click any ink to copy it. The number is its contrast against the background.</p>
+    </div>
+    <div class="sheet" id="sheet-body"></div>
+  </div>
+</section>
+
+<section id="source">
+  <div class="wrap">
+    <p class="kicker">One source</p>
+    <div class="head">
+      <h2>One small file in, three themes out</h2>
+      <p>A theme is a flat map of roles to <code>"#hex style"</code>. One build writes the VS Code theme and the Neovim colorscheme, and the npm package hands the same data to terminal tools.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="pane"><div class="bar"><span class="name" id="src-name">inkglow.json</span></div><div class="code" id="src"></div></div>
+        <p class="arrow">node build.mjs ⟶</p>
+      </div>
+      <div class="pane">
+        <div class="bar"><div class="tabs" role="tablist" id="out-tabs"></div>
+          <div class="seg" id="depth" hidden><button type="button" aria-pressed="true" data-depth="24">24-bit</button><button type="button" aria-pressed="false" data-depth="8">256-colour</button></div></div>
+        <div class="code" id="out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <p class="kicker">Install</p>
+    <div class="head"><h2>Wherever you write</h2></div>
+    <div class="install">
+      <article>
+        <h3><i style="background:var(--kc)"></i>VS Code</h3>
+        <p>Install from the Marketplace or Open VSX, then pick a theme with <kbd>⌘K</kbd> <kbd>⌘T</kbd>.</p>
+        <pre><code>code --install-extension creationix.inkglow</code></pre>
+        <div class="links"><a href="https://marketplace.visualstudio.com/items?itemName=creationix.inkglow">Marketplace</a><a href="https://open-vsx.org/extension/creationix/inkglow">Open VSX</a></div>
+      </article>
+      <article>
+        <h3><i style="background:var(--fn)"></i>Neovim</h3>
+        <p>Add the repository with any plugin manager. Treesitter, LSP semantic tokens and diagnostics are covered.</p>
+        <pre><code>{ "creationix/inkglow" }  -- lazy.nvim
+
+:colorscheme inkglow-dusk</code></pre>
+        <div class="links"><a href="https://github.com/creationix/inkglow">GitHub</a></div>
+      </article>
+      <article>
+        <h3><i style="background:var(--kw)"></i>Terminal tools</h3>
+        <p>Import the themes in Node for REPLs, CLIs and TUIs, with 256-colour fallbacks built in.</p>
+        <pre><code>import { getTheme, colorize } from "@creationix/inkglow";
+const t = getTheme("Inkglow Blaze");
+colorize(t, "keyword", "fn ");</code></pre>
+        <div class="links"><a href="https://www.npmjs.com/package/@creationix/inkglow">npm</a><a href="/README">README</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Inkglow · MIT · <span id="version"></span></span>
+    <nav><a href="https://github.com/creationix/inkglow">GitHub</a><a href="https://marketplace.visualstudio.com/items?itemName=creationix.inkglow">Marketplace</a><a href="https://www.npmjs.com/package/@creationix/inkglow">npm</a><a href="/review">Colour review</a><a href="https://revision.studio">Served by revision</a></nav>
+  </div>
+</footer>
+
+<script>navigator.serviceWorker?.register("/_revision/sw.js", { scope: "/" }).catch(() => {})</script>
+</body>
+</html>

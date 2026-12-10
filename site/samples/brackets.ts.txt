@@ -1,0 +1,7 @@
+‹k const› ‹vr grid› ‹o =› ‹f fold›(‹f zip›(‹p rows›, ‹p cols›), (‹p acc›, [‹p r›, ‹p c›]) ‹o =>› ({
+  ‹o ...›‹p acc›,
+  [‹f key›(‹p r›, ‹p c›)]‹o :› {
+    ‹pr at›‹o :› [‹p r›, ‹p c›],
+    ‹pr ink›‹o :› ‹v inks›[(‹p r› ‹o *› ‹p c›) ‹o %› ‹v inks›.‹pr length›],
+  },
+}), {});

@@ -1,0 +1,15 @@
+‹c // Print a theme's palette as truecolor swatches›
+‹k import› { ‹v readFile› } ‹k from› ‹s "node:fs/promises"›;
+
+‹k type› ‹tu Role› ‹o =› ‹s "keyword"› ‹o |› ‹s "string"› ‹o |› ‹s "comment"›;
+‹k const› ‹vr RESET› ‹o =› ‹s "›‹e \x1b›‹s [0m"›;
+
+‹k export› ‹k async› ‹k function› ‹fd swatches›(‹p path›‹o :› ‹t string›, ‹p roles›‹o :› ‹tu Role›[]) {
+  ‹k const› ‹vr theme› ‹o =› ‹sup JSON›.‹f parse›(‹kc await› ‹f readFile›(‹p path›, ‹s "utf8"›));
+  ‹kc for› (‹k const› ‹vr role› ‹k of› ‹p roles›) {
+    ‹k const› [‹vr hex›] ‹o =› ‹v theme›.‹pr tokens›[‹v role›].‹f split›(‹rx /\s+/›);
+    ‹k const› [‹vr r›, ‹vr g›, ‹vr b›] ‹o =› ‹f rgb›(‹v hex›);
+    ‹sup console›.‹f log›(‹s `›‹i ${›‹v role›.‹f padEnd›(‹n 10›)‹i }›‹s  ›‹e \x1b›‹s [48;2;›‹i ${›‹v r›‹i }›‹s ;›‹i ${›‹v g›‹i }›‹s ;›‹i ${›‹v b›‹i }›‹s m      ›‹i ${›‹v RESET›‹i }›‹s `›);
+  }
+  ‹kc return› ‹p roles›.‹pr length› ‹o >› ‹n 0› ‹o ?› ‹b true› ‹o :› ‹C undefined›;
+}

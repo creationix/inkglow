@@ -1,0 +1,22 @@
+‹k use› ‹v std›‹o ::›‹v collections›‹o ::›‹tu HashMap›;
+
+‹pre #[derive(Debug, Clone)]›
+‹k pub› ‹k struct› ‹tu Palette›‹o <›‹tp 'a›‹o >› {
+    ‹pr name›‹o :› ‹o &›‹tp 'a› ‹t str›,
+    ‹pr inks›‹o :› ‹tu HashMap›‹o <›‹o &›‹tp 'a› ‹t str›, ‹t u32›‹o >›,
+}
+
+‹k impl›‹o <›‹tp 'a›‹o >› ‹tu Palette›‹o <›‹tp 'a›‹o >› {
+    ‹c /// The ink that glows brightest on black paper.›
+    ‹k pub› ‹k fn› ‹fd brightest›(‹C &self›) ‹o ->› ‹tu Option›‹o <›(‹o &›‹t str›, ‹t u32›)‹o >› {
+        ‹C self›.‹pr inks›.‹f iter›().‹f max_by_key›(‹o |›(‹v _›, ‹o &›‹p rgb›)‹o |› ‹f luma›(‹p rgb›)).‹f map›(‹o |›(‹p k›, ‹p v›)‹o |› (‹o *›‹p k›, ‹o *›‹p v›))
+    }
+}
+
+‹k fn› ‹fd luma›(‹p rgb›‹o :› ‹t u32›) ‹o ->› ‹t u32› {
+    ‹k let› (‹v r›, ‹v g›, ‹v b›) ‹o =› (‹p rgb› ‹o >>› ‹n 16›, ‹p rgb› ‹o >>› ‹n 8› ‹o &› ‹n 0xff›, ‹p rgb› ‹o &› ‹n 0xff›);
+    ‹kc match› ‹v r› ‹o *› ‹n 2126› ‹o +› ‹v g› ‹o *› ‹n 7152› ‹o +› ‹v b› ‹o *› ‹n 722› {
+        ‹n 0› ‹o =>› ‹f unreachable!›(‹s "pure black has no glow"›),
+        ‹v l› ‹o =>› ‹v l› ‹o /› ‹n 10_000›,
+    }
+}

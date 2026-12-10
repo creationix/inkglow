@@ -1,0 +1,8 @@
+‹k let› ‹g COUNTER›‹o :› ‹t u32› ‹o =› ‹n 0›
+‹k type› ‹tn Meters› ‹o =› ‹t f64›‹o @›‹tc comptime›
+‹k fn› ‹fd swap›(‹po a›‹o :› ‹pt *›‹t u32›, ‹po b›‹o :› ‹pt *›‹t u32›) {
+  ‹k let› ‹v tmp› ‹o =› ‹pt *›‹po a›
+  ‹pt *›‹po a› ‹o =› ‹pt *›‹po b›
+  ‹pt *›‹po b› ‹o =› ‹v tmp›
+  ‹g COUNTER› ‹o +=› ‹n 1›
+}

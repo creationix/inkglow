@@ -1,0 +1,15 @@
+‹c /* Let the page wear the theme */›
+‹cs :root›[‹at data-theme›‹o =›‹s "inkglow"›] {
+  ‹cp --bg›: ‹cv #080808›;
+  ‹cp --glow›: ‹f color-mix›(‹k in› ‹cv oklch›, ‹f var›(‹cp --accent›) ‹n 60%›, ‹cv transparent›);
+}
+
+‹cs .editor› ‹o >› ‹cs .line›‹cs :hover› {
+  ‹cp background›: ‹f var›(‹cp --hl›);
+  ‹cp text-shadow›: ‹n 0› ‹n 0› ‹n 12px› ‹f var›(‹cp --glow›);
+  ‹cp transition›: ‹cv color› ‹n 0.3s› ‹cv ease-out›;
+}
+
+‹kc @media› (‹cp prefers-color-scheme›: ‹cv light›) {
+  ‹cs :root› { ‹cp --bg›: ‹cv #faf8f5›; ‹cp --glow›: ‹cv none›; }
+}

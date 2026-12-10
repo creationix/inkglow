@@ -1,0 +1,13 @@
+‹c -- ~/.config/nvim/lua/plugins/inkglow.lua›
+‹kc return› {
+  ‹s "creationix/inkglow"›,
+  ‹pr lazy› ‹o =› ‹b false›,
+  ‹pr priority› ‹o =› ‹n 1000›,
+  ‹pr config› ‹o =› ‹k function›()
+    ‹c -- Quill by day, Inkglow by night›
+    ‹k local› ‹v hour› ‹o =› ‹sup tonumber›(‹sup os›.‹f date›(‹s "%H"›))
+    ‹k local› ‹v day› ‹o =› ‹v hour› ‹o >=› ‹n 7› ‹o and› ‹v hour› ‹o <› ‹n 19›
+    ‹g vim›.‹pr o›.‹pr background› ‹o =› ‹v day› ‹o and› ‹s "light"› ‹o or› ‹s "dark"›
+    ‹g vim›.‹f cmd›.‹f colorscheme›(‹v day› ‹o and› ‹s "inkglow-quill"› ‹o or› ‹s "inkglow"›)
+  ‹k end›,
+}

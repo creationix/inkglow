@@ -1,0 +1,19 @@
+‹c # Which theme gives comments the most room to breathe?›
+‹k import› ‹v json›
+‹k from› ‹v dataclasses› ‹k import› ‹f dataclass›
+‹k from› ‹v pathlib› ‹k import› ‹tu Path›
+
+‹pre @›‹f dataclass›(‹p frozen›‹o =›‹b True›)
+‹k class› ‹tu Theme›:
+    ‹pr name›: ‹t str›
+    ‹pr ui›: ‹t dict›[‹t str›, ‹t str›]
+    ‹pr tokens›: ‹t dict›[‹t str›, ‹t str›]
+
+    ‹k def› ‹fd contrast›(‹C self›, ‹p role›: ‹t str› ‹o =› ‹s "comment"›) ‹o ->› ‹t float›:
+        ‹s """WCAG ratio of a role against the editor background."""›
+        ‹v ink›, ‹o *›‹v _style› ‹o =› ‹C self›.‹pr tokens›[‹p role›].‹f split›()
+        ‹kc return› ‹f ratio›(‹v ink›, ‹C self›.‹pr ui›[‹s "background"›])
+
+‹v themes› ‹o =› [‹tu Theme›(‹o **›‹v json›.‹f loads›(‹v p›.‹f read_text›())) ‹kc for› ‹v p› ‹kc in› ‹tu Path›(‹s "."›).‹f glob›(‹s "inkglow*.json"›)]
+‹v best› ‹o =› ‹sup max›(‹v themes›, ‹p key›‹o =›‹tu Theme›.‹pr contrast›)
+‹sup print›(‹s f"›‹i {›‹v best›.‹pr name›‹i }›‹s  wins at ›‹i {›‹v best›.‹f contrast›()‹i :.1f}›‹s :1"›)

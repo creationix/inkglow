@@ -1,0 +1,11 @@
+‹dh diff --git a/inkglow-quill.json b/inkglow-quill.json›
+‹dh --- a/inkglow-quill.json›
+‹dh +++ b/inkglow-quill.json›
+‹dr @@ -32,9 +32,9 @@›‹x  "tokens": {›
+‹x      "comment":   "#8a7b99 italic",›
+‹del -    "keyword":   "#c45020",›
+‹ins +    "keyword":   "#b4461a",›
+‹x      "string":    "#2a7a50",›
+‹del -    "type":      "#c55a11",›
+‹ins +    "type":      "#0d6f86",›
+‹x      "function":  "#6b6020",›
