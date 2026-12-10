@@ -33,7 +33,7 @@ All themes are defined once as compact, human-readable JSON files and built into
 
 ### VS Code
 
-Install from the VS Code Marketplace, or from source:
+Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=creationix.inkglow), or from [Open VSX](https://open-vsx.org/extension/creationix/inkglow) for VSCodium, Cursor, Windsurf and other editors that use it. Or build from source:
 
 ```sh
 git clone https://github.com/creationix/inkglow.git

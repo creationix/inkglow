@@ -50,6 +50,7 @@ code, pre, kbd { font-family: var(--mono); }
 :root[data-mode="dark"] .wordmark span { text-shadow: 0 0 0.25em color-mix(in srgb, currentColor 55%, transparent), 0 0 0.9em color-mix(in srgb, currentColor 25%, transparent); }
 .lede { max-width: 40rem; margin: 1.6rem 0 2rem; font-size: clamp(1.1rem, 2vw, 1.3rem); color: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
 .lede b { color: var(--fg); }
+.also { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--cm); }
 .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: 10px; font: 600 0.95rem/1 var(--sans);
   text-decoration: none; border: 1px solid var(--line-2); color: var(--fg); background: var(--panel); transition: border-color 0.2s, transform 0.2s; }
