@@ -11,7 +11,7 @@
     "selection":          "#3d3d4a",
     "indentGuide":        "#2a2a30",
     "indentGuideActive":  "#4a4a55",
-    "lineNumber":         "#4a4a55",
+    "lineNumber":         "#55555f",
     "lineNumberActive":   "#8a8a95",
     "ruler":              "#2a2a30",
     "bracketMatchBg":     "#3d3d4a",
@@ -31,10 +31,10 @@
   },
 
   "tokens": {
-    "comment":                "#8877aa italic",
+    "comment":                "#8870b0 italic",
     "keyword":                "#ff9944",
     "keyword.control":        "#77bbff",
-    "operator":               "#ff7755",
+    "operator":               "#ff6b55",
     "string":                 "#55cc99",
     "string.regexp":          "#55cc99",
     "escape":                 "#80d8ae bold",
