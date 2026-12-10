@@ -4,8 +4,8 @@
 ‹dr @@ -32,9 +32,9 @@›‹x  "tokens": {›
 ‹x      "comment":   "#8a7b99 italic",›
 ‹del -    "keyword":   "#c45020",›
-‹ins +    "keyword":   "#b4461a",›
+‹ins +    "keyword":   "#bf4b1a",›
 ‹x      "string":    "#2a7a50",›
 ‹del -    "type":      "#c55a11",›
-‹ins +    "type":      "#0d6f86",›
+‹ins +    "type":      "#007a8a",›
 ‹x      "function":  "#6b6020",›

@@ -8,41 +8,41 @@
 <circle cx="32" cy="17" r="5" fill="#febc2e" opacity="0.8"/>
 <circle cx="48" cy="17" r="5" fill="#28c840" opacity="0.8"/>
 <text x="16" y="60" fill="#566c86"> 1</text>
-<text y="60" xml:space="preserve"><tspan x="46" fill="#ef7d57">fn </tspan><tspan fill="#a7f070">fibonacci</tspan><tspan fill="#566c86">(</tspan><tspan fill="#41a6f6" font-style='italic'>n</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#566c86">)</tspan><tspan fill="#b13e53"> -&gt; </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#566c86"> {</tspan></text>
+<text y="60" xml:space="preserve"><tspan x="46" fill="#ef7d57">fn </tspan><tspan fill="#a7f070">fibonacci</tspan><tspan fill="#738aa5">(</tspan><tspan fill="#8cc6f5" font-style='italic'>n</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#738aa5">)</tspan><tspan fill="#d76072"> -&gt; </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#738aa5"> {</tspan></text>
 <text x="16" y="80" fill="#566c86"> 2</text>
-<text y="80" xml:space="preserve"><tspan x="46" fill="#41a6f6">  if </tspan><tspan fill="#41a6f6" font-style='italic'>n</tspan><tspan fill="#b13e53"> &lt;= </tspan><tspan fill="#ffcd75">1</tspan><tspan fill="#41a6f6"> return </tspan><tspan fill="#41a6f6" font-style='italic'>n</tspan></text>
+<text y="80" xml:space="preserve"><tspan x="46" fill="#41a6f6">  if </tspan><tspan fill="#8cc6f5" font-style='italic'>n</tspan><tspan fill="#d76072"> &lt;= </tspan><tspan fill="#ffcd75">1</tspan><tspan fill="#41a6f6"> return </tspan><tspan fill="#8cc6f5" font-style='italic'>n</tspan></text>
 <text x="16" y="100" fill="#566c86"> 3</text>
-<text y="100" xml:space="preserve"><tspan x="46" fill="#ef7d57">  let </tspan><tspan fill="#94b0c2">result</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#a7f070">fibonacci</tspan><tspan fill="#566c86">(</tspan><tspan fill="#41a6f6" font-style='italic'>n</tspan><tspan fill="#b13e53"> - </tspan><tspan fill="#ffcd75">1</tspan><tspan fill="#566c86">)</tspan></text>
+<text y="100" xml:space="preserve"><tspan x="46" fill="#ef7d57">  let </tspan><tspan fill="#94b0c2">result</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#a7f070">fibonacci</tspan><tspan fill="#738aa5">(</tspan><tspan fill="#8cc6f5" font-style='italic'>n</tspan><tspan fill="#d76072"> - </tspan><tspan fill="#ffcd75">1</tspan><tspan fill="#738aa5">)</tspan></text>
 <text x="16" y="120" fill="#566c86"> 4</text>
 <text y="120" xml:space="preserve"><tspan x="46" fill="#41a6f6">  return </tspan><tspan fill="#94b0c2">result</tspan></text>
 <text x="16" y="140" fill="#566c86"> 5</text>
-<text y="140" xml:space="preserve"><tspan x="46" fill="#566c86">}</tspan></text>
+<text y="140" xml:space="preserve"><tspan x="46" fill="#738aa5">}</tspan></text>
 <text x="16" y="160" fill="#566c86"> 6</text>
 <text x="16" y="180" fill="#566c86"> 7</text>
-<text y="180" xml:space="preserve"><tspan x="46" fill="#ef7d57">struct </tspan><tspan fill="#73eff7">Config</tspan><tspan fill="#566c86"> {</tspan></text>
+<text y="180" xml:space="preserve"><tspan x="46" fill="#ef7d57">struct </tspan><tspan fill="#73eff7">Config</tspan><tspan fill="#738aa5"> {</tspan></text>
 <text x="16" y="200" fill="#566c86"> 8</text>
-<text y="200" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">name</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">String</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#38b764">&quot;hello world&quot;</tspan></text>
+<text y="200" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">name</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">String</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#38b764">&quot;hello world&quot;</tspan></text>
 <text x="16" y="220" fill="#566c86"> 9</text>
-<text y="220" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">count</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#ffcd75">42</tspan></text>
+<text y="220" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">count</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#ffcd75">42</tspan></text>
 <text x="16" y="240" fill="#566c86">10</text>
-<text y="240" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">enabled</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">bool</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#e06080" font-style='italic'>true</tspan></text>
+<text y="240" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">enabled</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">bool</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#ae73ad" font-style='italic'>true</tspan></text>
 <text x="16" y="260" fill="#566c86">11</text>
-<text y="260" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">path</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">String</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#38b764">&quot;line 1</tspan><tspan fill="#60c888" font-weight='bold'>\n</tspan><tspan fill="#38b764">line 2&quot;</tspan></text>
+<text y="260" xml:space="preserve"><tspan x="46" fill="#ef7d57">  </tspan><tspan fill="#94b0c2">path</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">String</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#38b764">&quot;line 1</tspan><tspan fill="#60c888" font-weight='bold'>\n</tspan><tspan fill="#38b764">line 2&quot;</tspan></text>
 <text x="16" y="280" fill="#566c86">12</text>
-<text y="280" xml:space="preserve"><tspan x="46" fill="#566c86">}</tspan></text>
+<text y="280" xml:space="preserve"><tspan x="46" fill="#738aa5">}</tspan></text>
 <text x="16" y="300" fill="#566c86">13</text>
 <text x="16" y="320" fill="#566c86">14</text>
-<text y="320" xml:space="preserve"><tspan x="46" fill="#566c86" font-style='italic'>// Globals and output params</tspan></text>
+<text y="320" xml:space="preserve"><tspan x="46" fill="#738aa5" font-style='italic'>// Globals and output params</tspan></text>
 <text x="16" y="340" fill="#566c86">15</text>
-<text y="340" xml:space="preserve"><tspan x="46" fill="#ef7d57">let </tspan><tspan fill="#b13e53">GLOBAL</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#ffcd75">0</tspan></text>
+<text y="340" xml:space="preserve"><tspan x="46" fill="#ef7d57">let </tspan><tspan fill="#f490b8">GLOBAL</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#ffcd75">0</tspan></text>
 <text x="16" y="360" fill="#566c86">16</text>
-<text y="360" xml:space="preserve"><tspan x="46" fill="#ef7d57">fn </tspan><tspan fill="#a7f070">swap</tspan><tspan fill="#566c86">(</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#b13e53">, </tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan><tspan fill="#b13e53">: </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#566c86">)</tspan><tspan fill="#566c86"> {</tspan></text>
+<text y="360" xml:space="preserve"><tspan x="46" fill="#ef7d57">fn </tspan><tspan fill="#a7f070">swap</tspan><tspan fill="#738aa5">(</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#d76072">, </tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan><tspan fill="#d76072">: </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#73eff7">u32</tspan><tspan fill="#738aa5">)</tspan><tspan fill="#738aa5"> {</tspan></text>
 <text x="16" y="380" fill="#566c86">17</text>
-<text y="380" xml:space="preserve"><tspan x="46" fill="#ef7d57">  let </tspan><tspan fill="#94b0c2">tmp</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan></text>
+<text y="380" xml:space="preserve"><tspan x="46" fill="#ef7d57">  let </tspan><tspan fill="#94b0c2">tmp</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan></text>
 <text x="16" y="400" fill="#566c86">18</text>
-<text y="400" xml:space="preserve"><tspan x="46" fill="#41a6f6">  </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="46" fill="#41a6f6">  </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>a</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan></text>
 <text x="16" y="420" fill="#566c86">19</text>
-<text y="420" xml:space="preserve"><tspan x="46" fill="#41a6f6">  </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan><tspan fill="#b13e53"> = </tspan><tspan fill="#94b0c2">tmp</tspan></text>
+<text y="420" xml:space="preserve"><tspan x="46" fill="#41a6f6">  </tspan><tspan fill="#73eff7">*</tspan><tspan fill="#ef7d57" font-style='italic' font-weight='bold'>b</tspan><tspan fill="#d76072"> = </tspan><tspan fill="#94b0c2">tmp</tspan></text>
 <text x="16" y="440" fill="#566c86">20</text>
-<text y="440" xml:space="preserve"><tspan x="46" fill="#566c86">}</tspan></text>
+<text y="440" xml:space="preserve"><tspan x="46" fill="#738aa5">}</tspan></text>
 </svg>
