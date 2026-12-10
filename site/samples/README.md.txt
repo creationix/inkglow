@@ -12,5 +12,5 @@
 ‹mq > Retro sixteen-colour palettes, tuned for code.›
 
 ‹mcb ```›‹mcl sh›
-‹mcb npm install @creationix/inkglow›
+‹mcb npm install inkglow›
 ‹mcb ```›

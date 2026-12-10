@@ -1,12 +1,24 @@
 {
   "name": "inkglow",
   "displayName": "Inkglow Themes",
-  "description": "Color themes for VS Code — gel-pen darks, earthy lights, and curated retro palettes",
-  "version": "0.2.0",
+  "description": "Ten color themes in night/day pairs for VS Code, Neovim and terminal tools: gel-pen neons, fountain-pen inks, and PICO-8, Sweetie-16 and NA16 palettes",
+  "version": "0.3.0",
   "publisher": "creationix",
   "license": "MIT",
   "icon": "icon-128.png",
   "repository": "https://github.com/creationix/inkglow",
+  "homepage": "https://inkglow.revision.site",
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "light",
+    "neovim",
+    "terminal",
+    "ansi",
+    "pico-8",
+    "retro"
+  ],
   "type": "module",
   "exports": {
     ".": "./index.mjs",
@@ -38,7 +50,8 @@
     "themes/",
     "colors/",
     "screenshots/",
-    "icon-128.png"
+    "icon-128.png",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node build.mjs",
@@ -50,7 +63,8 @@
     "screenshots": "node screenshots.mjs --readme --png",
     "package": "npx @vscode/vsce package --no-dependencies --readme-path MARKETPLACE.md --skip-license",
     "publish": "npm run package && npx @vscode/vsce publish --no-dependencies --readme-path MARKETPLACE.md --skip-license && npx ovsx publish inkglow-*.vsix",
-    "vscode:prepublish": "node build.mjs"
+    "vscode:prepublish": "node build.mjs --check && node build.mjs",
+    "prepublishOnly": "node build.mjs --check && node build.mjs"
   },
   "engines": {
     "vscode": "^1.75.0"
@@ -66,9 +80,9 @@
         "path": "./themes/inkglow.json"
       },
       {
-        "label": "Inkglow Quill",
+        "label": "Inkglow Storm",
         "uiTheme": "vs",
-        "path": "./themes/inkglow-quill.json"
+        "path": "./themes/inkglow-storm.json"
       },
       {
         "label": "Inkglow Sepia",
@@ -76,9 +90,9 @@
         "path": "./themes/inkglow-sepia.json"
       },
       {
-        "label": "Inkglow Storm",
+        "label": "Inkglow Quill",
         "uiTheme": "vs",
-        "path": "./themes/inkglow-storm.json"
+        "path": "./themes/inkglow-quill.json"
       },
       {
         "label": "Inkglow Charm",

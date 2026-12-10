@@ -65,13 +65,13 @@ colorscheme inkglow-dusk     " or any variant
 ### CLI tools (npm)
 
 ```sh
-npm install @creationix/inkglow
+npm install inkglow
 ```
 
 Import the theme data directly in Node.js tools, REPLs, or terminal applications:
 
 ```js
-import { getTheme, colorize, toAnsi256, getAnsi256Map } from "@creationix/inkglow";
+import { getTheme, colorize, toAnsi256, getAnsi256Map } from "inkglow";
 
 // Get a theme by name
 const theme = getTheme("Inkglow");
@@ -95,8 +95,8 @@ const map = getAnsi256Map(theme);
 You can also import individual theme JSON files directly:
 
 ```js
-import inkglow from "@creationix/inkglow/inkglow.json" with { type: "json" };
-import scopes from "@creationix/inkglow/scopes.json" with { type: "json" };
+import inkglow from "inkglow/inkglow.json" with { type: "json" };
+import scopes from "inkglow/scopes.json" with { type: "json" };
 ```
 
 ## Project structure

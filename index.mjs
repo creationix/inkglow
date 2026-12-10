@@ -1,10 +1,10 @@
-// @creationix/vscode-themes — programmatic access to theme data
+// inkglow — programmatic access to theme data
 //
 // Import in CLI tools, REPLs, and other applications:
 //
-//   import { themes, scopes, getTheme, toAnsi256, colorize } from "@creationix/vscode-themes";
+//   import { themes, scopes, getTheme, toAnsi256, colorize } from "inkglow";
 //
-//   const dark = getTheme("Dark");
+//   const dark = getTheme("Inkglow");
 //   const ansi = colorize(dark, "comment", "// hello");
 //   process.stdout.write(ansi);
 
