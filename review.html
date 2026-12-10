@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkglow colour review</title>
-<meta name="description" content="Contrast, consistency and collisions across all nine Inkglow themes, computed live from the theme files.">
+<meta name="description" content="Contrast, consistency and collisions across all ten Inkglow themes, computed live from the theme files.">
 <meta name="theme-color" content="#080808">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site/site.css">
@@ -83,7 +83,7 @@ table.matrix { border-collapse: collapse; font: 12px/1.2 var(--mono); width: 100
         <p>No theme defines an ANSI-16 palette. VS Code's integrated terminal falls back to its defaults (<code>terminal.ansi*</code> isn't set), Neovim's <code>:terminal</code> has no <code>terminal_color_0..15</code>, and there are no exports for Ghostty, kitty, WezTerm, iTerm2 or Windows Terminal. The roles already hold everything needed: red from <code>invalid</code>, green from <code>string</code>, yellow from <code>number</code>, blue from <code>keyword.control</code>, magenta from <code>constant</code>, cyan from <code>type</code>. That makes it one more generator in <code>build.mjs</code>, and it's the change that would most widen Inkglow's reach.</p></li>
       <li><b>Small Neovim gaps.</b>
         <p>The generated colorschemes never set <code>vim.o.background</code>, so plugins that key off it guess wrong on the light themes. <code>Search</code> uses the same colour as <code>Visual</code>, and <code>IncSearch</code> the same as <code>MatchParen</code>, so a search match inside a selection can't be seen. There are also no <code>Diff*</code> or GitSigns groups, even though the themes already define inserted, deleted and changed colours.</p></li>
-      <li><b>The lineup is lopsided.</b>
+      <li><b>The lineup is lopsided.</b> <i>(Since fixed: Storm is now Inkglow's light partner, and Sepia is Quill's dark one.)</i>
         <p>There are four dark themes and five light ones. Quill and Storm share every editor-surface colour and differ only in their inks. A dark partner for Quill (sepia inks on near-black) would make every lineage a night/day pair, and the home page's family layout would come out even.</p></li>
     </ol>
   </div>

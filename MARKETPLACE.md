@@ -1,14 +1,15 @@
 # Inkglow
 
-Color themes for VS Code and terminal tools. 9 themes across dark/light variants with curated retro palettes.
+Color themes for VS Code and terminal tools. 10 themes in dark/light pairs with curated retro palettes.
 
 ## Themes
 
 | Theme | Type | Palette |
 |-------|------|---------|
 | Inkglow | dark | Gel-pen neons on black |
-| Inkglow Quill | light | Warm earthtone inks |
-| Inkglow Storm | light | Blue/orange contrast |
+| Inkglow Storm | light | Inkglow's neons, inked on cool blue-grey paper |
+| Inkglow Sepia | dark | Earth inks by lamplight |
+| Inkglow Quill | light | Earth inks on cream paper |
 | Inkglow Charm | dark | Sweetie-16 retro palette |
 | Inkglow Frost | light | Sweetie-16 retro palette |
 | Inkglow Blaze | dark | PICO-8 game palette |
@@ -20,7 +21,7 @@ Color themes for VS Code and terminal tools. 9 themes across dark/light variants
 
 ### Dark
 
-<img src="screenshots/inkglow.png" width="49%"> <img src="screenshots/inkglow-blaze.png" width="49%"> <img src="screenshots/inkglow-charm.png" width="49%"> <img src="screenshots/inkglow-dusk.png" width="49%"> 
+<img src="screenshots/inkglow.png" width="49%"> <img src="screenshots/inkglow-blaze.png" width="49%"> <img src="screenshots/inkglow-charm.png" width="49%"> <img src="screenshots/inkglow-dusk.png" width="49%"> <img src="screenshots/inkglow-sepia.png" width="49%"> 
 
 ### Light
 

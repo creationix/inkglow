@@ -436,6 +436,14 @@ function contrastRatio(a, b) {
 function checkContrast(themes) {
   let ok = true;
   for (const { data } of themes) {
+    for (const section of ["ui", "tokens", "semantic"]) {
+      for (const [key, value] of Object.entries(data[section] ?? {})) {
+        if (!/^#[0-9a-fA-F]{6}(\s|$)/.test(value)) {
+          console.error(`${data.name}: ${section}.${key} is "${value}", not a #rrggbb colour`);
+          ok = false;
+        }
+      }
+    }
     const bg = data.ui.background;
     for (const [roles, min] of [[CONTRAST_ROLES, 4.5], [QUIET_ROLES, 3]]) {
       for (const role of roles) {

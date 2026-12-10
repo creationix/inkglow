@@ -13,6 +13,7 @@
     "./scopes.json": "./scopes.json",
     "./inkglow.json": "./inkglow.json",
     "./inkglow-quill.json": "./inkglow-quill.json",
+    "./inkglow-sepia.json": "./inkglow-sepia.json",
     "./inkglow-storm.json": "./inkglow-storm.json",
     "./inkglow-charm.json": "./inkglow-charm.json",
     "./inkglow-frost.json": "./inkglow-frost.json",
@@ -26,6 +27,7 @@
     "scopes.json",
     "inkglow.json",
     "inkglow-quill.json",
+    "inkglow-sepia.json",
     "inkglow-storm.json",
     "inkglow-charm.json",
     "inkglow-frost.json",
@@ -67,6 +69,11 @@
         "label": "Inkglow Quill",
         "uiTheme": "vs",
         "path": "./themes/inkglow-quill.json"
+      },
+      {
+        "label": "Inkglow Sepia",
+        "uiTheme": "vs-dark",
+        "path": "./themes/inkglow-sepia.json"
       },
       {
         "label": "Inkglow Storm",

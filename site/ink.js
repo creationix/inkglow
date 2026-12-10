@@ -4,8 +4,9 @@
 
 export const THEMES = [
   { id: "inkglow", name: "Inkglow", family: "Gel-pen", blurb: "Gel-pen neons on black" },
-  { id: "inkglow-quill", name: "Quill", family: "Gel-pen", blurb: "Warm earthtone inks on paper" },
-  { id: "inkglow-storm", name: "Storm", family: "Gel-pen", blurb: "Blue and orange, crisp on paper" },
+  { id: "inkglow-storm", name: "Storm", family: "Gel-pen", blurb: "The same neons, inked on blue-grey paper" },
+  { id: "inkglow-sepia", name: "Sepia", family: "Fountain pen", blurb: "Earth inks by lamplight" },
+  { id: "inkglow-quill", name: "Quill", family: "Fountain pen", blurb: "Earth inks on cream paper" },
   { id: "inkglow-charm", name: "Charm", family: "Sweetie-16", blurb: "Sweetie-16 after dark" },
   { id: "inkglow-frost", name: "Frost", family: "Sweetie-16", blurb: "Sweetie-16 on cool paper" },
   { id: "inkglow-blaze", name: "Blaze", family: "PICO-8", blurb: "The PICO-8 sixteen on pure black" },
@@ -15,7 +16,8 @@ export const THEMES = [
 ];
 
 export const FAMILIES = [
-  { name: "Gel-pen", note: "Inkglow's own inks" },
+  { name: "Gel-pen", note: "Inkglow's own neons" },
+  { name: "Fountain pen", note: "Rust, ochre, olive and blue-black" },
   { name: "Sweetie-16", note: "GrafxKid's palette" },
   { name: "PICO-8", note: "The fantasy console's sixteen" },
   { name: "NA16", note: "Nauris's sixteen" },
