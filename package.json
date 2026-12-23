@@ -2,7 +2,7 @@
   "name": "inkglow",
   "displayName": "Inkglow Themes",
   "description": "Ten color themes in night/day pairs for VS Code, Neovim and terminal tools: gel-pen neons, fountain-pen inks, and PICO-8, Sweetie-16 and NA16 palettes",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "creationix",
   "license": "MIT",
   "icon": "icon-128.png",

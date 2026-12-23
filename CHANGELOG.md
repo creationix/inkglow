@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+No theme changes.
+
+- The npm package is now published from GitHub too, and each GitHub release has its `.tgz` beside the extension.
+- The theme sources and `scopes.json` are now in `site/`. Imports such as `inkglow/inkglow.json` work as before, but code that reads `node_modules/inkglow/inkglow.json` by its path needs `node_modules/inkglow/site/inkglow.json`.
+
 ## 0.3.1
 
 No theme changes. Releases are now built and published to the VS Code Marketplace from GitHub, and each GitHub release has a `SHA256SUMS` file to check the extension against.
