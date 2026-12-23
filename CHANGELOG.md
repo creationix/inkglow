@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+No theme changes. This release tests publishing to every store from a single run of the release workflow.
+
 ## 0.3.2
 
 No theme changes.
