@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+No theme changes. Releases are now built and published to the VS Code Marketplace from GitHub, and each GitHub release has a `SHA256SUMS` file to check the extension against.
+
 ## 0.3.0
 
 Ten themes, in five night/day pairs. Each pair gives every role the same hue, so switching with the sun changes the paper, not the language.
