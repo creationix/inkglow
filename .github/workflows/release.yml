@@ -1,27 +1,30 @@
 name: Release
 
-# Publishes a GitHub release with the VS Code extension, and publishes the
-# extension to the VS Code Marketplace and Open VSX. Either push a tag like
+# Publishes a GitHub release with the VS Code extension and the npm package,
+# and publishes the extension to the VS Code Marketplace and Open VSX, and the
+# package to npm. Either push a tag like
 # v0.3.1 that matches the package.json version, or run this workflow by hand
 # on a branch: it then releases that branch's package.json version and
 # creates the tag itself.
 #
-# Both take the extension by trusted publishing: GitHub vouches for this
-# workflow, and no token is kept that could expire. Each has a policy for this
-# repository and the workflow release.yml, with no environment, which is why
-# the upload job stays in this file under this name:
+# All three take it by trusted publishing: GitHub vouches for this workflow,
+# and no token is kept that could expire. Each has a policy for this repository
+# and the workflow release.yml, with no environment, which is why the upload
+# and npm jobs stay in this file under this name:
 #   https://marketplace.visualstudio.com/manage (Trusted Publishing)
 #   https://open-vsx.org/user-settings/trusted-publishers
+#   https://www.npmjs.com/package/inkglow/access (Trusted Publisher)
 # Open VSX registers each extension by itself, and only one it already has.
-# Run by hand with a version, the workflow only publishes the extension of
-# that release to both: for one whose upload failed. npm is published by hand.
+# npm answers 404 when its policy is missing.
+# Run by hand with a version, the workflow only publishes the files of that
+# release to all three: for one whose upload failed.
 on:
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       version:
-        description: Only publish the extension of this release to the Marketplace and Open VSX, as 0.3.1. Empty releases the branch.
+        description: Only publish the files of this release to the Marketplace, Open VSX and npm, as 0.3.2. Empty releases the branch.
         type: string
         default: ''
 
@@ -65,7 +68,7 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Package the extension
+      - name: Package the extension and the npm package
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -73,9 +76,11 @@ jobs:
           mkdir release
           npx --yes @vscode/vsce@4.1.1 package --no-dependencies --readme-path MARKETPLACE.md --skip-license \
             --out "release/inkglow-$VERSION.vsix"
+          # After the build above, which makes the themes/ both packages hold.
+          npm pack --pack-destination release
           # The release's notes are this version's section of the changelog.
           awk -v v="## $VERSION" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > release/NOTES.md
-          (cd release && sha256sum "inkglow-$VERSION.vsix" > SHA256SUMS)
+          (cd release && sha256sum "inkglow-$VERSION.vsix" "inkglow-$VERSION.tgz" > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -102,7 +107,7 @@ jobs:
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
           # A pushed tag already exists; a manual run creates it at this commit.
           if [ "$GITHUB_REF_TYPE" = tag ]; then target="--verify-tag"; else target="--target $GITHUB_SHA"; fi
-          gh release create "v$VERSION" "release/inkglow-$VERSION.vsix" release/SHA256SUMS \
+          gh release create "v$VERSION" "release/inkglow-$VERSION.vsix" "release/inkglow-$VERSION.tgz" release/SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" \
             --title "Inkglow $VERSION" \
             --notes-file release/NOTES.md \
@@ -146,3 +151,39 @@ jobs:
           (cd release && sha256sum --check --ignore-missing SHA256SUMS)
           # The credential lasts minutes and GitHub's token is exchanged once, so it's asked for here.
           npx --yes $PUBLISH --packagePath "release/inkglow-$VERSION.vsix" --skip-duplicate
+
+  # The npm package, in the same way: the release's tarball, checked, with no token.
+  npm:
+    name: npm
+    needs: [build, publish]
+    if: ${{ !cancelled() && (inputs.version || needs.publish.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # GitHub's token for this run, which npm exchanges
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          check-latest: true
+          registry-url: https://registry.npmjs.org
+      - name: Publish the released package to npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || needs.build.outputs.version }}
+        run: |
+          tag=latest
+          case "$VERSION" in
+            *[!0-9A-Za-z.-]*|'') echo "::error::'$VERSION' is no version"; exit 1 ;;
+            *-*) tag=next ;;
+          esac
+          if [ "$(npm view "inkglow@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "$VERSION is already on npm: not published"
+            exit 0
+          fi
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir release \
+            --pattern "inkglow-$VERSION.tgz" --pattern SHA256SUMS
+          (cd release && sha256sum --check --ignore-missing SHA256SUMS)
+          # Trusted publishing needs npm 11.5.1 or later.
+          if [ "$(printf '%s\n' 11.5.1 "$(npm --version)" | sort -V | head -1)" != 11.5.1 ]; then npm install -g npm@latest; fi
+          npm publish "./release/inkglow-$VERSION.tgz" --tag "$tag"
