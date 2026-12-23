@@ -6,23 +6,21 @@ name: Release
 # on a branch: it then releases that branch's package.json version and
 # creates the tag itself.
 #
-# The Marketplace takes the extension by trusted publishing: GitHub vouches
-# for this workflow, and no token is kept that could expire. The publisher's
-# owner has a policy for it at https://marketplace.visualstudio.com/manage
-# (Trusted Publishing: this repository and the workflow release.yml, with no
-# environment), which is why this job stays in this file under this name.
+# Both take the extension by trusted publishing: GitHub vouches for this
+# workflow, and no token is kept that could expire. Each has a policy for this
+# repository and the workflow release.yml, with no environment, which is why
+# these jobs stay in this file under this name:
+#   https://marketplace.visualstudio.com/manage (Trusted Publishing)
+#   https://open-vsx.org/user-settings/trusted-publishers
 # Run by hand with a version, the workflow only publishes the extension of
-# that release to the Marketplace: for one whose upload failed.
-#
-# Open VSX has no trusted publishing, so its job uses the OVSX_PAT secret,
-# and says so and passes when there is none. npm is published by hand.
+# that release to both: for one whose upload failed. npm is published by hand.
 on:
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
-      marketplace:
-        description: Only publish the extension of this release to the Marketplace, as 0.3.1. Empty releases the branch.
+      version:
+        description: Only publish the extension of this release to the Marketplace and Open VSX, as 0.3.1. Empty releases the branch.
         type: string
         default: ''
 
@@ -32,7 +30,7 @@ permissions:
 jobs:
   build:
     name: Build
-    if: ${{ !inputs.marketplace }}
+    if: ${{ !inputs.version }}
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -109,15 +107,15 @@ jobs:
             --notes-file release/NOTES.md \
             $target $prerelease
 
-  # The extension's upload is a job of its own: once the GitHub release
-  # exists (it cannot be made again), a failed upload is retried by
-  # re-running this job alone, or by running the workflow by hand with the
-  # version. It publishes the file of the GitHub release, so both are the
-  # same bytes, and a version already there is skipped.
+  # Each upload is a job of its own: once the GitHub release exists (it cannot
+  # be made again), a failed upload is retried by re-running its job alone, or
+  # by running the workflow by hand with the version. Each publishes the file
+  # of the GitHub release, so all are the same bytes, and a version already
+  # there is skipped.
   marketplace:
     name: Marketplace
     needs: [build, publish]
-    if: ${{ !cancelled() && (inputs.marketplace || needs.publish.result == 'success') }}
+    if: ${{ !cancelled() && (inputs.version || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -130,7 +128,7 @@ jobs:
       - name: Publish the VS Code extension to the Marketplace
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.marketplace || needs.build.outputs.version }}
+          VERSION: ${{ inputs.version || needs.build.outputs.version }}
         run: |
           case "$VERSION" in
             *[!0-9A-Za-z.-]*|'') echo "::error::'$VERSION' is no version"; exit 1 ;;
@@ -147,24 +145,27 @@ jobs:
   openvsx:
     name: Open VSX
     needs: [build, publish]
+    if: ${{ !cancelled() && (inputs.version || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # GitHub's token for this run, which Open VSX exchanges
     steps:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           check-latest: true
-      - uses: actions/download-artifact@v4
-        with:
-          name: release
-          path: release
       - name: Publish the extension to Open VSX
         env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-          VERSION: ${{ needs.build.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || needs.build.outputs.version }}
         run: |
-          case "$VERSION" in *-*) echo "$VERSION is a prerelease: not published"; exit 0 ;; esac
-          if [ -z "$OVSX_PAT" ]; then
-            echo "::warning::OVSX_PAT is not set: the extension was not published to Open VSX"
-            exit 0
-          fi
-          npx --yes ovsx publish "release/inkglow-$VERSION.vsix" --skip-duplicate
+          case "$VERSION" in
+            *[!0-9A-Za-z.-]*|'') echo "::error::'$VERSION' is no version"; exit 1 ;;
+            # Prereleases stay on GitHub, as for the Marketplace.
+            *-*) echo "$VERSION is a prerelease: not published"; exit 0 ;;
+          esac
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir release \
+            --pattern "inkglow-$VERSION.vsix" --pattern SHA256SUMS
+          (cd release && sha256sum --check --ignore-missing SHA256SUMS)
+          npx --yes ovsx@1.5.0 publish "release/inkglow-$VERSION.vsix" --trusted-publishing --skip-duplicate
