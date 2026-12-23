@@ -1,4 +1,4 @@
-import { THEMES, loadAll, look, contrast, distance, ansi256, use, render } from "./ink.js";
+import { THEMES, loadAll, look, contrast, distance, ansi256, use, render } from "/ink.js";
 
 const CORE = ["comment", "keyword", "keyword.control", "operator", "string", "escape", "number", "constant", "type",
   "function", "variable", "parameter", "property", "variable.global", "punctuation", "attribute", "invalid"];

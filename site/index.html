@@ -10,13 +10,13 @@
 <meta property="og:image" content="https://inkglow.revision.site/screenshots/inkglow.png">
 <meta name="theme-color" content="#080808">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="/site.css">
 <script>
   // Put the remembered theme's mode on before first paint, so light themes don't flash dark.
   try { const t = localStorage.getItem("inkglow-theme"); if (t) { document.documentElement.dataset.theme = t;
     if (/quill|storm|frost|hearth|gilt/.test(t)) document.documentElement.dataset.mode = "light"; } } catch {}
 </script>
-<script type="module" src="/site/page.js"></script>
+<script type="module" src="/page.js"></script>
 </head>
 <body>
 
@@ -162,7 +162,7 @@
         <pre><code>import { getTheme, colorize } from "inkglow";
 const t = getTheme("Inkglow Blaze");
 colorize(t, "keyword", "fn ");</code></pre>
-        <div class="links"><a href="https://www.npmjs.com/package/inkglow">npm</a><a href="/README">README</a></div>
+        <div class="links"><a href="https://www.npmjs.com/package/inkglow">npm</a><a href="https://github.com/creationix/inkglow#readme">README</a></div>
       </article>
     </div>
   </div>

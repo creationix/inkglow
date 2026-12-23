@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOT = import.meta.dirname;
+const SOURCE_DIR = join(import.meta.dirname, "site");
 
 // ── ANSI 256-color helpers ──────────────────────────────────────────────
 
@@ -90,12 +90,12 @@ function loadTheme(path) {
 }
 
 function discoverThemes() {
-  return readdirSync(ROOT)
-    .filter((f) => f.endsWith(".json") && f !== "scopes.json" && f !== "package.json" && f !== "tsconfig.json")
+  return readdirSync(SOURCE_DIR)
+    .filter((f) => f.endsWith(".json") && f !== "scopes.json")
     .sort((a, b) => a.split("-").length - b.split("-").length || a.localeCompare(b))
     .map((f) => {
       try {
-        const data = loadTheme(join(ROOT, f));
+        const data = loadTheme(join(SOURCE_DIR, f));
         if (data.tokens && data.ui && data.type) return { file: f, ...data };
       } catch {}
       return null;
@@ -212,7 +212,7 @@ const fileArgs = args.filter((a) => !a.startsWith("--"));
 let themes;
 if (fileArgs.length) {
   themes = fileArgs.map((f) => {
-    const path = f.includes("/") ? f : join(ROOT, f);
+    const path = f.includes("/") ? f : join(SOURCE_DIR, f);
     return { file: f, ...loadTheme(path) };
   });
 } else {

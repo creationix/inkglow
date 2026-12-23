@@ -29,7 +29,7 @@ Color themes for VS Code and terminal tools. 10 themes in dark/light pairs with 
 
 ## Declarative theme format
 
-Each theme file at the root is a compact JSON mapping of token roles to `"#color style"` values:
+Each theme file in `site/` is a compact JSON mapping of token roles to `"#color style"` values:
 
 ```json
 {
@@ -44,4 +44,4 @@ Each theme file at the root is a compact JSON mapping of token roles to `"#color
 }
 ```
 
-The role names map to TextMate scopes via `scopes.json`. This makes themes easy to compare side-by-side.
+The role names map to TextMate scopes via `site/scopes.json`. This makes themes easy to compare side-by-side.

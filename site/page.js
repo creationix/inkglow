@@ -1,4 +1,4 @@
-import { THEMES, FAMILIES, load, loadAll, loadScopes, look, hexOf, render, sample, contrast, ansi256, view, use, step, current } from "./ink.js";
+import { THEMES, FAMILIES, load, loadAll, loadScopes, look, hexOf, render, sample, contrast, ansi256, view, use, step, current } from "/ink.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, html = "") => Object.assign(document.createElement(tag), props, html ? { innerHTML: html } : {});

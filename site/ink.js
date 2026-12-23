@@ -118,7 +118,7 @@ export function render(src, theme, { indent = 2, active = -1, map } = {}) {
 
 const samples = new Map();
 export function sample(name) {
-  if (!samples.has(name)) samples.set(name, fetch(`/site/samples/${name}`).then((r) => r.text()));
+  if (!samples.has(name)) samples.set(name, fetch(`/samples/${name}`).then((r) => r.text()));
   return samples.get(name);
 }
 

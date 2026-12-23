@@ -11,7 +11,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOT = import.meta.dirname;
+// The theme sources and scopes.json are in site/, where the web page loads them too.
+const SOURCE_DIR = join(import.meta.dirname, "site");
 
 // ── load all themes and scopes lazily ────────────────────────────────────
 
@@ -19,18 +20,18 @@ let _scopes = null;
 let _themes = null;
 
 export function getScopes() {
-  if (!_scopes) _scopes = JSON.parse(readFileSync(join(ROOT, "scopes.json"), "utf-8"));
+  if (!_scopes) _scopes = JSON.parse(readFileSync(join(SOURCE_DIR, "scopes.json"), "utf-8"));
   return _scopes;
 }
 
 export function getAllThemes() {
   if (!_themes) {
-    _themes = readdirSync(ROOT)
-      .filter((f) => f.endsWith(".json") && f !== "scopes.json" && f !== "package.json" && f !== "tsconfig.json")
+    _themes = readdirSync(SOURCE_DIR)
+      .filter((f) => f.endsWith(".json") && f !== "scopes.json")
       .sort((a, b) => a.split("-").length - b.split("-").length || a.localeCompare(b))
       .map((f) => {
         try {
-          const data = JSON.parse(readFileSync(join(ROOT, f), "utf-8"));
+          const data = JSON.parse(readFileSync(join(SOURCE_DIR, f), "utf-8"));
           if (data.tokens && data.ui && data.type) return data;
         } catch {}
         return null;

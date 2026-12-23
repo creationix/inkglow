@@ -102,10 +102,12 @@ import scopes from "inkglow/scopes.json" with { type: "json" };
 ## Project structure
 
 ```
-├── scopes.json           # Scope registry — all targeted TextMate + semantic scopes
-├── inkglow.json          # Declarative theme source files (compact, human-readable)
-├── inkglow-quill.json
-├── ...
+├── site/                 # The web page, and the only folder it serves
+│   ├── inkglow.json      # Declarative theme source files (compact, human-readable)
+│   ├── inkglow-quill.json
+│   ├── ...
+│   ├── scopes.json       # Scope registry: all targeted TextMate + semantic scopes
+│   └── index.html
 ├── build.mjs             # Generates themes/ (VS Code) and colors/ (Neovim)
 ├── preview.mjs           # TUI previewer using 256-color ANSI
 ├── screenshots.mjs       # SVG screenshot generator
@@ -117,7 +119,7 @@ import scopes from "inkglow/scopes.json" with { type: "json" };
 
 ## Declarative theme format
 
-Each theme file at the root is a compact JSON mapping of token roles to `"#color style"` values:
+Each theme file in `site/` is a compact JSON mapping of token roles to `"#color style"` values:
 
 ```json
 {
@@ -132,7 +134,7 @@ Each theme file at the root is a compact JSON mapping of token roles to `"#color
 }
 ```
 
-The role names map to TextMate scopes (via `scopes.json`), Vim syntax groups, and Treesitter captures. This makes themes easy to compare side-by-side and keeps the single source of truth for all output formats.
+The role names map to TextMate scopes (via `site/scopes.json`), Vim syntax groups, and Treesitter captures. This makes themes easy to compare side-by-side and keeps the single source of truth for all output formats.
 
 ## Development
 
@@ -160,7 +162,7 @@ node screenshots.mjs --readme  # Regenerate SVG previews + update README
 
 ## Scope registry
 
-`scopes.json` lists every TextMate scope and semantic token type that themes target. Use it to:
+`site/scopes.json` lists every TextMate scope and semantic token type that themes target. Use it to:
 - Cross-reference when building language grammars
 - Validate that themes cover all scopes consistently
 - Understand which roles are available for coloring

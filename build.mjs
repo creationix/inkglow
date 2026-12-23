@@ -10,6 +10,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
 const ROOT = import.meta.dirname;
+// The theme sources and scopes.json are in site/, where the web page loads them too.
+const SOURCE_DIR = join(ROOT, "site");
 const THEMES_DIR = join(ROOT, "themes");
 const COLORS_DIR = join(ROOT, "colors");
 
@@ -30,13 +32,13 @@ function loadJSON(path) {
   return JSON.parse(readFileSync(path, "utf-8"));
 }
 
-/** Discover theme source files — any root .json file that has a "tokens" key. */
+/** Discover theme source files — any .json file in site/ that has a "tokens" key. */
 function discoverThemes() {
-  return readdirSync(ROOT)
-    .filter((f) => f.endsWith(".json") && f !== "scopes.json" && f !== "package.json" && f !== "tsconfig.json")
+  return readdirSync(SOURCE_DIR)
+    .filter((f) => f.endsWith(".json") && f !== "scopes.json")
     .sort((a, b) => a.split("-").length - b.split("-").length || a.localeCompare(b))
     .map((f) => {
-      const data = loadJSON(join(ROOT, f));
+      const data = loadJSON(join(SOURCE_DIR, f));
       if (data.tokens && data.ui && data.type) return { file: f, data };
       return null;
     })
@@ -466,11 +468,11 @@ const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 const report256 = args.includes("--report-256");
 
-const scopes = loadJSON(join(ROOT, "scopes.json"));
+const scopes = loadJSON(join(SOURCE_DIR, "scopes.json"));
 const themes = discoverThemes();
 
 if (!themes.length) {
-  console.error("No theme files found at root.");
+  console.error("No theme files found in site/.");
   process.exit(1);
 }
 

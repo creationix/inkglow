@@ -7,11 +7,12 @@
 //   node screenshots.mjs --readme   # also update README.md
 //   node screenshots.mjs --png      # also generate PNGs via rsvg-convert
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join, basename } from "node:path";
 
 const ROOT = import.meta.dirname;
+const SOURCE_DIR = join(ROOT, "site");
 const SCREENSHOTS_DIR = join(ROOT, "screenshots");
 
 // ── XML escaping ────────────────────────────────────────────────────────
@@ -23,11 +24,11 @@ function esc(str) {
 // ── theme loading ───────────────────────────────────────────────────────
 
 function discoverThemes() {
-  return readdirSync(ROOT)
+  return readdirSync(SOURCE_DIR)
     .filter((f) => f.startsWith("inkglow") && f.endsWith(".json"))
     .sort((a, b) => a.split("-").length - b.split("-").length || a.localeCompare(b))
     .map((f) => {
-      const data = JSON.parse(readFileSync(join(ROOT, f), "utf-8"));
+      const data = JSON.parse(readFileSync(join(SOURCE_DIR, f), "utf-8"));
       if (data.tokens && data.ui && data.type) return { file: f, data };
       return null;
     })
@@ -252,6 +253,8 @@ for (const theme of themes) {
     const pngPath = join(SCREENSHOTS_DIR, `${name}.png`);
     execSync(`rsvg-convert "${svgPath}" -w 760 -o "${pngPath}"`);
     console.log(`  → screenshots/${name}.png`);
+    // The page's link preview: only site/ is served, so it has its own copy.
+    if (name === "inkglow") copyFileSync(pngPath, join(SOURCE_DIR, "screenshots", "inkglow.png"));
   }
 }
 
